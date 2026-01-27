@@ -1,0 +1,68 @@
+{
+  "manifest_version": "0.1",
+  "name": "Dynamic context",
+  "version": "1.0.1",
+  "description": "Stage AI knowledge base context provider for creative agencies",
+  "icon": "icon.png",
+  "author": {
+    "name": "Stage AI"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/src/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/src/index.js"],
+      "env": {
+        "CHROMA_API_KEY": "${user_config.chroma_api_key}",
+        "CHROMA_TENANT": "${user_config.chroma_tenant}",
+        "CHROMA_DATABASE": "${user_config.chroma_database}",
+        "OPENAI_API_KEY": "${user_config.openai_api_key}",
+        "ANTHROPIC_API_KEY": "${user_config.anthropic_api_key}",
+        "AGENCY_ID": "${user_config.agency_id}",
+        "NODE_ENV": "production"
+      }
+    }
+  },
+  "user_config": {
+    "chroma_api_key": {
+      "type": "string",
+      "title": "ChromaDB API Key",
+      "description": "Your ChromaDB Cloud API key",
+      "sensitive": true,
+      "required": true
+    },
+    "chroma_tenant": {
+      "type": "string",
+      "title": "ChromaDB Tenant",
+      "description": "Your ChromaDB Cloud tenant ID",
+      "required": true
+    },
+    "chroma_database": {
+      "type": "string",
+      "title": "ChromaDB Database",
+      "description": "Your ChromaDB Cloud database name",
+      "required": true
+    },
+    "openai_api_key": {
+      "type": "string",
+      "title": "OpenAI API Key",
+      "description": "OpenAI API key for text-embedding-3-large embeddings",
+      "sensitive": true,
+      "required": true
+    },
+    "anthropic_api_key": {
+      "type": "string",
+      "title": "Anthropic API Key",
+      "description": "Anthropic API key for Claude 3.5 Haiku query expansion",
+      "sensitive": true,
+      "required": true
+    },
+    "agency_id": {
+      "type": "string",
+      "title": "Agency ID",
+      "description": "Your agency identifier for collection scoping",
+      "required": true
+    }
+  }
+}

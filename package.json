@@ -1,0 +1,56 @@
+{
+  "name": "stage-ai-mcp",
+  "version": "1.0.2",
+  "description": "MCP server that replicates creative strategist context gathering through advanced RAG with query expansion, hybrid search, and MECE-structured delivery.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && tsc",
+    "start": "next start",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "mcp:dev": "npx ts-node --esm src/index.ts",
+    "mcp:http": "HTTP_MODE=true npm run mcp:dev",
+    "mcp:cloud": "CLOUD_SERVICE=true npm run start",
+    "sync-drive": "npx ts-node data/scripts/sync-drive.ts",
+    "ml:train": "npx tsx ml/training/generate_adapted_results.ts",
+    "ml:apply": "npx tsx ml/training/apply_saved_adaptor.ts",
+    "ml:monitor": "npx tsx ml/training/monitor_training.ts",
+    "ml:analyze": "npx tsx ml/evaluation/count_labels.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boivert/stage-ai-mcp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/boivert/stage-ai-mcp/issues"
+  },
+  "homepage": "https://github.com/boivert/stage-ai-mcp#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.61.0",
+    "@chroma-core/openai": "^0.1.7",
+    "@clerk/mcp-tools": "^0.3.1",
+    "@clerk/nextjs": "^6.33.7",
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "@vercel/mcp-adapter": "^1.0.0",
+    "chromadb": "^3.0.14",
+    "cohere-ai": "^7.18.1",
+    "dotenv": "^17.2.2",
+    "fastmcp": "^3.16.0",
+    "minisearch": "^7.1.2",
+    "next": "^15.5.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.1",
+    "@types/react": "19.1.12",
+    "googleapis": "^159.0.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.5"
+  }
+}
