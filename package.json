@@ -11,18 +11,14 @@
     "mcp:dev": "npx ts-node --esm src/index.ts",
     "mcp:http": "HTTP_MODE=true npm run mcp:dev",
     "mcp:cloud": "CLOUD_SERVICE=true npm run start",
-    "sync-drive": "npx ts-node data/scripts/sync-drive.ts",
-    "ml:train": "npx tsx ml/training/generate_adapted_results.ts",
-    "ml:apply": "npx tsx ml/training/apply_saved_adaptor.ts",
-    "ml:monitor": "npx tsx ml/training/monitor_training.ts",
-    "ml:analyze": "npx tsx ml/evaluation/count_labels.ts"
+    "sync-drive": "npx ts-node data/scripts/sync-drive.ts"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/boivert/stage-ai-mcp.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Tim Boivert",
   "license": "ISC",
   "type": "module",
   "bugs": {

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-SAM AI is a lightweight MCP (Model Context Protocol) server built with FastMCP that enables creative agencies to connect their Google Drive knowledge base directly to LLMs. The system uses ChromaDB for vector storage, implements hybrid search with BM25 + semantic ranking, and provides query expansion via Claude 3.5 Haiku for comprehensive content discovery.
+Stage AI MCP is a lightweight MCP (Model Context Protocol) server built with FastMCP that enables creative agencies to connect their Google Drive knowledge base directly to LLMs. The system uses ChromaDB for vector storage, implements hybrid search with BM25 + semantic ranking, and provides query expansion via Claude 3.5 Haiku for comprehensive content discovery.
 
 ## Development Commands
 
@@ -19,11 +19,6 @@ npm run mcp:cloud          # Run in cloud service mode
 # Data Pipeline
 npm run sync-drive        # Sync Google Drive to ChromaDB
 
-# Machine Learning
-npm run ml:train          # Generate adapted ML results
-npm run ml:apply          # Apply saved ML adaptor
-npm run ml:monitor        # Monitor training progress
-npm run ml:analyze        # Analyze training labels
 ```
 
 ## Architecture

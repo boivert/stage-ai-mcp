@@ -211,4 +211,4 @@ This is part of the **Stage AI** suite:
 
 ## License
 
-ISC
+ISC — see [LICENSE](LICENSE).
